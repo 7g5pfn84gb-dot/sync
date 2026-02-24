@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100">
+
+    <header class="bg-blue-600 text-white p-4">
+        <h1 class="text-xl">My Dashboard</h1>
+    </header>
+
+    <nav class="bg-gray-200 p-4">
+        <ul class="flex space-x-4">
+            <li><a href="#" onclick="loadContent('home')" class="text-blue-600">Home</a></li>
+            <li><a href="#" onclick="loadContent('about')" class="text-blue-600">About</a></li>
+            <li><a href="#" onclick="loadContent('contact')" class="text-blue-600">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="p-4">
+        <div id="content" class="bg-white p-4 rounded shadow"></div>
+    </main>
+
+    <script>
+        function loadContent(page) {
+            let content = '';
+            switch (page) {
+                case 'home':
+                    content = '<h2 class=\"text-lg font-bold\">Welcome to the Home Page</h2><p>This is the home page content.</p>';
+                    break;
+                case 'about':
+                    content = '<h2 class=\"text-lg font-bold\">About Us</h2><p>This is the about page content.</p>';
+                    break;
+                case 'contact':
+                    content = '<h2 class=\"text-lg font-bold\">Contact Us</h2><p>This is the contact page content.</p>';
+                    break;
+                default:
+                    content = '<h2 class=\"text-lg font-bold\">Page Not Found</h2>';
+            }
+            document.getElementById('content').innerHTML = content;
+        }
+
+        // Load home content by default
+        loadContent('home');
+    </script>
+</body>
+
+</html>
